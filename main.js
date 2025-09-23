@@ -10,8 +10,8 @@ document.querySelector('#app').innerHTML = `
           src="https://lirp.cdn-website.com/3bba8822/dms3rep/multi/opt/Exceed-learning-center-1920w.png"
           alt="Exceed Learning Center logo"
         />
-        <h1 class="header-title">Exceed Learning Center</h1>
-        <p class="header-subtitle">October 2025 Programs Registration</p>
+        <h1 class="header-title">TEENS AND ADULTS</h1>
+        <p class="header-subtitle">October Workshops</p>
       </div>
     </header>
 
@@ -50,12 +50,11 @@ document.querySelector('#app').innerHTML = `
             
             <!-- October Workshops -->
             <div class="program-category">
-              <h3 class="category-title">October Workshops</h3>
+              <h3 class="category-title">OCTOBER WORKSHOPS</h3>
               <div class="program-cards">
                 <div class="program-card">
                   <div class="program-header">
-                    <h4>Career Discovery Workshop</h4>
-                    <span class="program-date">October 5, 2025</span>
+                    <h4>Oct. 5, 2025: Workshop: Career Discovery</h4>
                   </div>
                   <label class="checkbox-container">
                     <input type="checkbox" name="programs" value="career-discovery">
@@ -66,8 +65,7 @@ document.querySelector('#app').innerHTML = `
                 
                 <div class="program-card">
                   <div class="program-header">
-                    <h4>Resume, Cover Letter & Interview Essentials</h4>
-                    <span class="program-date">October 19, 2025</span>
+                    <h4>Oct. 19, 2025: Masterclass: Resume, Cover Letter and Interview Essentials</h4>
                   </div>
                   <label class="checkbox-container">
                     <input type="checkbox" name="programs" value="resume-masterclass">
@@ -78,8 +76,7 @@ document.querySelector('#app').innerHTML = `
                 
                 <div class="program-card">
                   <div class="program-header">
-                    <h4>Public Speaking & Interview Skills</h4>
-                    <span class="program-date">October 29, 2025</span>
+                    <h4>Oct. 29, 2025: Workshop: Public Speaking & Interview Skills</h4>
                   </div>
                   <label class="checkbox-container">
                     <input type="checkbox" name="programs" value="public-speaking">
@@ -92,13 +89,13 @@ document.querySelector('#app').innerHTML = `
 
             <!-- Book Clubs -->
             <div class="program-category">
-              <h3 class="category-title">Book Clubs</h3>
+              <h3 class="category-title">BookClubs:</h3>
               <div class="program-cards">
                 <div class="program-card">
                   <div class="program-header">
-                    <h4>Teen Book Club</h4>
-                    <p class="book-title">"Be a Changemaker: How to Start Something That Matters"</p>
-                    <span class="program-date">Thursdays: Oct 16 and Oct 30 at 4pm</span>
+                    <h4>TeenBook Club:</h4>
+                    <p class="book-title">“Be a Changemaker: How to Start Something That Matters”.</p>
+                    <span class="program-date">Meeting Days:Thursdays: Oct 16 and Oct 30 at 4pm.</span>
                   </div>
                   <label class="checkbox-container">
                     <input type="checkbox" name="programs" value="teen-book-club">
@@ -109,9 +106,9 @@ document.querySelector('#app').innerHTML = `
                 
                 <div class="program-card">
                   <div class="program-header">
-                    <h4>Adults Book Club</h4>
-                    <p class="book-title">"What Got You Here, Won't Get You There"</p>
-                    <span class="program-date">Oct 14 and Oct 27, at 6pm</span>
+                    <h4>Adults Book Club:</h4>
+                    <p class="book-title">“What Got You Here, Won’t Get You There”.</p>
+                    <span class="program-date">Meetings: Oct 14 and Oct 27, at 6pm</span>
                   </div>
                   <label class="checkbox-container">
                     <input type="checkbox" name="programs" value="adults-book-club">
@@ -124,7 +121,7 @@ document.querySelector('#app').innerHTML = `
 
             <!-- Brain Training -->
             <div class="program-category">
-              <h3 class="category-title">Brain Training Course</h3>
+              <h3 class="category-title">Interested in a Brain Training Course?</h3>
               <div class="brain-training-card">
                 <div class="benefits-grid">
                   <div class="benefit-item">
@@ -145,99 +142,8 @@ document.querySelector('#app').innerHTML = `
                   </div>
                 </div>
                 <button type="button" class="reserve-spot-btn">
-                  Reserve My Spot for Next Opening
+                  Reserve my spot for the next opening
                 </button>
-              </div>
-            </div>
-          </section>
-
-          <!-- Day Camps -->
-          <section class="form-section">
-            <h2 class="section-title">Day Camps</h2>
-            
-            <div class="camp-options">
-              <div class="camp-card">
-                <h3>Half Day Camp</h3>
-                <p class="camp-time">9:00 AM - 12:00 PM</p>
-                <p class="camp-meals">Breakfast included</p>
-                <div class="camp-price">$90 per day</div>
-                <label class="checkbox-container">
-                  <input type="checkbox" name="camp-type" value="half-day">
-                  <span class="checkmark"></span>
-                  Select Half Day
-                </label>
-              </div>
-              
-              <div class="camp-card">
-                <h3>Full Day Camp</h3>
-                <p class="camp-time">9:00 AM - 3:00 PM</p>
-                <p class="camp-meals">Breakfast & Lunch included</p>
-                <div class="camp-price">$150 per day</div>
-                <label class="checkbox-container">
-                  <input type="checkbox" name="camp-type" value="full-day">
-                  <span class="checkmark"></span>
-                  Select Full Day
-                </label>
-              </div>
-            </div>
-
-            <div class="camp-info">
-              <p><strong>Multi-day and sibling discounts available</strong></p>
-              <p><strong>All meals Kosher</strong></p>
-            </div>
-
-            <!-- Camp Dates -->
-            <div class="camp-dates">
-              <div class="date-category">
-                <h4>2025 Yeshiva Day Camps</h4>
-                <div class="date-tags">
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="oct-6">
-                    <span>Oct 6</span>
-                  </label>
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="oct-9-10">
-                    <span>Oct 9-10</span>
-                  </label>
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="oct-13">
-                    <span>Oct 13</span>
-                  </label>
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="dec-15">
-                    <span>Dec 15</span>
-                  </label>
-                </div>
-              </div>
-              
-              <div class="date-category">
-                <h4>Public School Days</h4>
-                <div class="date-tags">
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="oct-13-public">
-                    <span>Oct 13</span>
-                  </label>
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="oct-20">
-                    <span>Oct 20</span>
-                  </label>
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="nov-4">
-                    <span>Nov 4</span>
-                  </label>
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="nov-11">
-                    <span>Nov 11</span>
-                  </label>
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="dec-24-26">
-                    <span>Dec 24-26</span>
-                  </label>
-                  <label class="date-tag">
-                    <input type="checkbox" name="camp-dates" value="dec-29-31">
-                    <span>Dec 29-31</span>
-                  </label>
-                </div>
               </div>
             </div>
           </section>
@@ -280,10 +186,8 @@ form.addEventListener('submit', (e) => {
   // Collect form data
   const formData = new FormData(form);
   const selectedPrograms = [];
-  const selectedDates = [];
   
   formData.getAll('programs').forEach(program => selectedPrograms.push(program));
-  formData.getAll('camp-dates').forEach(date => selectedDates.push(date));
   
   // Show success message
   alert('Thank you for your registration! We will contact you shortly with confirmation details.');
