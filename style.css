@@ -532,6 +532,42 @@ body {
   transform: translateY(-1px);
 }
 
+/* Generic Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--border-radius-small);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: #fff;
+  box-shadow: var(--shadow-light);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.btn-secondary {
+  background: var(--background-light);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: #fff;
+  border-color: var(--primary-light);
+}
+
 /* Footer */
 .footer {
   background: var(--text-primary);
@@ -666,4 +702,64 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.modal-backdrop.is-visible { display: flex; }
+
+.modal {
+  width: min(520px, 96vw);
+  background: var(--background-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-heavy);
+  overflow: hidden;
+  transform: translateY(10px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h3 {
+  font-size: 1.15rem;
+}
+
+.modal-header .status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.modal[data-type="success"] .modal-header { border-bottom-color: rgba(39, 174, 96, 0.3); }
+.modal[data-type="success"] .status { background: var(--success-color); }
+.modal[data-type="error"] .modal-header { border-bottom-color: rgba(231, 76, 60, 0.3); }
+.modal[data-type="error"] .status { background: var(--error-color); }
+.modal[data-type="info"] .modal-header { border-bottom-color: rgba(52, 152, 219, 0.3); }
+.modal[data-type="info"] .status { background: var(--accent-color); }
+
+.modal-body { padding: 1.25rem; color: var(--text-primary); }
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem 1.25rem;
 }

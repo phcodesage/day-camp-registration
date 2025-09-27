@@ -179,22 +179,85 @@ document.querySelector('#app').innerHTML = `
 // Add form functionality
 const form = document.getElementById('registrationForm');
 const reserveBtn = document.querySelector('.reserve-spot-btn');
+const submitBtn = document.querySelector('.submit-btn');
 
-form.addEventListener('submit', (e) => {
+// Determine API base.
+// Priority:
+// 1) Vite env override via VITE_API_BASE (e.g., http://localhost:3001)
+// 2) If running Vite dev server (5173), default to localhost:3001 (matches .env PORT=3001)
+// 3) Otherwise, same-origin for production
+const API_BASE = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_BASE)
+  ? import.meta.env.VITE_API_BASE
+  : (location.port === '5173')
+    ? 'http://localhost:3001'
+    : '';
+
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  
+
   // Collect form data
   const formData = new FormData(form);
-  const selectedPrograms = [];
-  
-  formData.getAll('programs').forEach(program => selectedPrograms.push(program));
-  
-  // Show success message
-  alert('Thank you for your registration! We will contact you shortly with confirmation details.');
+  const firstName = formData.get('firstName')?.toString().trim() || '';
+  const lastName = formData.get('lastName')?.toString().trim() || '';
+  const email = formData.get('email')?.toString().trim() || '';
+  const phone = formData.get('phone')?.toString().trim() || '';
+  const comments = formData.get('comments')?.toString().trim() || '';
+
+  const selectedPrograms = formData.getAll('programs').map(p => p.toString());
+
+  // Payload contains only collected data
+  const payload = {
+    form: {
+      parentInfo: {
+        name: `${firstName} ${lastName}`.trim(),
+        email,
+        phone
+      },
+      additionalInfo: {
+        specialRequests: comments
+      },
+      programs: selectedPrograms
+    }
+  };
+
+  try {
+    // Set loading state
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.dataset.originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Submitting...';
+    }
+    const resp = await fetch(`${API_BASE}/api/send-email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || data?.ok !== true) {
+      const msg = data?.error || `Request failed (${resp.status})`;
+      openModal('error', 'Submission error', `<p>Sorry, there was a problem sending your registration.</p><p><small>${escapeHTML(msg)}</small></p>`);
+      return;
+    }
+    successAlert('<p>Thank you for your registration! We have received your submission and sent a confirmation email.</p>');
+    form.reset();
+  } catch (err) {
+    const emsg = err?.message || String(err);
+    openModal('error', 'Network error', `<p>Network error while submitting the form. Please try again.</p><p><small>${escapeHTML(emsg)}</small></p>`);
+  } finally {
+    // Restore button state
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      if (submitBtn.dataset.originalText) {
+        submitBtn.textContent = submitBtn.dataset.originalText;
+        delete submitBtn.dataset.originalText;
+      }
+    }
+  }
 });
 
 reserveBtn.addEventListener('click', () => {
-  alert('Thank you for your interest in our Brain Training Course! We will add you to our waitlist and contact you when the next opening becomes available.');
+  openModal('info', 'Brain Training Waitlist',
+    '<p>Thank you for your interest in our Brain Training Course! We will add you to our waitlist and contact you when the next opening becomes available.</p>');
 });
 
 // Add smooth scrolling for form navigation
@@ -210,3 +273,75 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+// Modal utilities
+function escapeHTML(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function ensureModalDOM() {
+  let backdrop = document.getElementById('app-modal-backdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.id = 'app-modal-backdrop';
+    backdrop.className = 'modal-backdrop';
+    backdrop.innerHTML = `
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-body">
+        <div class="modal-header">
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <span class="status" aria-hidden="true"></span>
+            <h3 id="modal-title"></h3>
+          </div>
+          <button class="btn btn-secondary modal-close" type="button" aria-label="Close">Close</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary modal-ok" type="button">OK</button>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+    // Close interactions
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) hideModal(); });
+    backdrop.querySelector('.modal-close').addEventListener('click', hideModal);
+    backdrop.querySelector('.modal-ok').addEventListener('click', hideModal);
+    // ESC key closes modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideModal();
+    });
+  }
+  return backdrop;
+}
+
+function openModal(type = 'info', title = '', html = '', options = {}) {
+  const backdrop = ensureModalDOM();
+  const modal = backdrop.querySelector('.modal');
+  modal.dataset.type = type;
+  const titleEl = backdrop.querySelector('#modal-title');
+  const bodyEl = backdrop.querySelector('#modal-body');
+  titleEl.textContent = title;
+  bodyEl.innerHTML = html;
+  backdrop.classList.add('is-visible');
+  // Focus the OK for accessibility
+  const okBtn = backdrop.querySelector('.modal-ok');
+  setTimeout(() => okBtn?.focus(), 0);
+}
+
+function hideModal() {
+  const backdrop = document.getElementById('app-modal-backdrop');
+  if (backdrop) backdrop.classList.remove('is-visible');
+}
+
+// Replace alert() calls with modal usage
+function alert(msg) {
+  openModal('error', 'Error', msg);
+}
+
+// Replace success alert() calls with modal usage
+function successAlert(msg) {
+  openModal('success', 'Success', msg);
+}
